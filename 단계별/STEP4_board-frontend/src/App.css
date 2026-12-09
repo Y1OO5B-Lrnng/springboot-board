@@ -1,0 +1,43 @@
+/* ================================================================
+   게시판용 App.css — 목록 · 상세 · 작성 화면 (② 2-2와 같은 내용)
+   ※ 파일 이름을 App.css로 바꿔 src/App.css에 덮어씁니다.
+   ================================================================ */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3f6fb;
+  color: #18324b;
+  font-family: system-ui, sans-serif;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.board { width: min(760px, calc(100% - 32px)); margin: 48px auto; }
+.board-header { margin-bottom: 24px; }
+.board-header h1 { margin: 4px 0; font-size: 36px; }
+.board-description { color: #62758a; }
+.eyebrow { color: #3976da; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+.panel { padding: 28px; border: 1px solid #e1e8f0; border-radius: 18px; background: white; box-shadow: 0 12px 28px #17324d12; }
+.section-heading, .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.section-heading h2, .panel h2 { margin: 0 0 6px; }
+.section-heading p { margin: 0; color: #718198; }
+.primary-button, .secondary-button { border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 700; }
+.primary-button { color: white; background: #3478f6; }
+.secondary-button { color: #30465c; background: #edf1f6; }
+.post-list { margin: 24px 0 0; padding: 0; list-style: none; }
+.post-list li + li { border-top: 1px solid #edf1f5; }
+.post-row { display: grid; width: 100%; gap: 6px; padding: 17px 4px; border: 0; color: inherit; background: white; text-align: left; }
+.post-row:hover .post-title { color: #3478f6; }
+.post-title { font-weight: 750; }
+.post-preview, .empty-message { color: #718198; }
+.post-form { display: grid; gap: 10px; margin-top: 20px; }
+.post-form label { margin-top: 8px; font-weight: 700; }
+.post-form input, .post-form textarea { width: 100%; padding: 12px; border: 1px solid #ccd6e2; border-radius: 10px; }
+.post-form textarea { resize: vertical; }
+.form-actions { justify-content: flex-end; margin-top: 12px; }
+.text-button { margin-bottom: 24px; padding: 0; border: 0; color: #3478f6; background: none; font-weight: 700; }
+.post-content { min-height: 100px; margin-top: 28px; color: #43576c; white-space: pre-wrap; }
+.form-error { margin: 4px 0 0; color: #d93025; font-weight: 700; }

@@ -1,0 +1,10 @@
+.env
+*.pem
+node_modules/
+dist/
+target/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+.idea/
+.vscode/
+_로컬메모.md

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.board.repository.PostMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO posts (title, content)
+        VALUES (#{title}, #{content})
+    </insert>
+
+    <select id="findAll" resultType="com.example.board.domain.Post">
+        SELECT id, title, content
+        FROM posts
+        ORDER BY id
+    </select>
+
+    <select id="findById" resultType="com.example.board.domain.Post">
+        SELECT id, title, content
+        FROM posts
+        WHERE id = #{id}
+    </select>
+
+</mapper>
