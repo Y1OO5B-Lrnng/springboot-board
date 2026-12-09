@@ -73,6 +73,37 @@ flowchart LR
 - **데이터 모양이 같으면 화면은 그대로**
   - `initialPosts`와 서버 응답이 같은 `id`, `title`, `content` 키라서 `PostList`, `PostDetail`은 안 고침.
 
+### Python과 다른 점 (Java 처음 써 본 기준)
+- **타입을 미리 적음 (정적 타입)**
+  - Python은 `title = "글"`처럼 값만 넣으면 되는데, Java는 `String title`처럼 변수마다 타입을 먼저 적어야 함.
+  - 타입이 안 맞으면 실행 전에 컴파일 단계에서 막힘. Python의 type hint(`title: str`)는 안 지켜도 돌아가지만 Java는 안 지키면 아예 안 돌아감.
+  - 이 실습에서는 `Long id`, `List<Post> getPosts()`처럼 반환 타입까지 다 적음. `List<Post>`의 `<Post>`는 "Post만 담는 리스트"라는 뜻(제네릭)이고 Python의 `list[Post]` hint와 같은 모양.
+- **컴파일하고 실행함**
+  - Python은 `python main.py`로 바로 한 줄씩 실행하는데, Java는 `.java`를 `.class`(바이트코드)로 컴파일한 뒤 JVM이 실행함.
+  - `mvnw spring-boot:run`이 이 두 단계를 한 번에 해 줌. 컴파일 결과가 `target/`에 쌓여서 저장소에 안 올림.
+  - Maven(`pom.xml`)은 pip + `requirements.txt` 역할. 의존성을 적어 두면 알아서 받아 옴.
+- **모든 코드가 클래스 안에 있음**
+  - Python은 파일에 함수만 적어도 되는데, Java는 함수(메서드)도 꼭 클래스 안에 있어야 함. 파일 이름 = 클래스 이름(`PostService.java` 안에 `class PostService`)이어야 함.
+  - `package com.example.board.service;`는 폴더 경로를 그대로 적은 것. Python의 `from app.service import ...`가 폴더 구조를 따르는 것과 같음.
+- **접근 제어를 문법으로 막음**
+  - Python은 `_title`처럼 밑줄을 붙여 "건드리지 마" 약속만 하는데, Java는 `private`을 붙이면 클래스 밖에서 진짜로 못 씀.
+  - 그래서 `Post`는 필드를 `private`으로 두고 `getTitle()`, `setTitle()`로만 꺼내고 넣음. Python의 `@property`를 손으로 다 쓴 것과 같음.
+  - `record PostCreateRequest(String title, String content)`는 이 getter와 생성자를 한 줄로 만들어 주는 문법이고, 값을 못 바꿈. Python의 `@dataclass(frozen=True)`나 pydantic 모델과 비슷함.
+- **`self` 대신 `this`, `__init__` 대신 생성자**
+  - 생성자는 클래스 이름과 같은 메서드(`public Post(String title, String content)`)이고, `self.title = title` 대신 `this.title = title`로 씀.
+  - Java는 메서드 매개변수에 `self`를 안 적음. `this`는 안 적어도 자동으로 있음.
+  - 같은 이름 생성자를 매개변수만 다르게 여러 개 둘 수 있음(오버로딩). `Post()`는 MyBatis가 빈 객체를 만들 때 쓰고, `Post(title, content)`는 Service가 씀. Python은 기본값 매개변수로 하나에 몰아서 처리함.
+- **`None` 대신 `null`, 그리고 `Optional`**
+  - 없는 값은 `null`인데, 그냥 돌려주면 받는 쪽이 확인을 잊기 쉬움. 그래서 `getPost`는 `Optional<Post>`로 "있을 수도 없을 수도 있음"을 타입에 드러냄.
+  - Controller는 `.orElseThrow(...)`로 비어 있으면 404(`NOT_FOUND`)를 던짐. Python이라면 `if post is None: raise HTTPException(404)`로 썼을 부분.
+- **데코레이터 대신 어노테이션**
+  - `@GetMapping("/posts")`는 FastAPI의 `@app.get("/posts")`와 거의 똑같이 생겼고 하는 일도 같음.
+  - 다만 Python 데코레이터는 함수를 감싸는 실제 코드이고, Java 어노테이션은 "이건 이런 거야"라는 표시만 붙임. 그 표시를 읽고 일을 하는 건 Spring이 시작할 때 함.
+- **객체를 내가 안 만들어도 됨 (의존성 주입)**
+  - `PostService`는 `new PostMapper()`를 안 함. 생성자에 `PostMapper`를 받기만 하면 Spring이 만들어서 넣어 줌(`@Service`, `@Mapper`가 등록 표시).
+  - FastAPI의 `Depends(get_db)`와 같은 개념인데, Spring은 앱 전체 객체를 이 방식으로 이어 붙임.
+  - `final`은 한 번 넣으면 못 바꾼다는 뜻. 주입받은 `postMapper`가 중간에 바뀌지 않게 막음.
+
 ## 생각해 본 것
 
 **1. (/단계별/STEP1_board) 요청 중 어떤 정보가 Controller 메서드를 선택하게 했나?**
